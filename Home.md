@@ -74,8 +74,7 @@ return (
             <div class='layout-one-header-body' style={{backgroundImage: `url(${'/images/redbox.jpeg'}`}}>
 
             <div class='movie-search-container'>
-              <input class='movie-search-field' value={searchTerm} placeholder='Search movie title...' 
-                     onChange={this.onSearchTermChange}/>  
+              <input class='movie-search-field' value={searchTerm} placeholder='Search movie title...' onChange={this.onSearchTermChange}/>  
             </div>
 
             </div>
@@ -89,8 +88,7 @@ return (
             </div>
 
             <div class='movie-list-zone'>              
-              <TemplateLoaderComponent {...this.props} zone='movie-list' search={searchTerm} 
-                                       onSelectionChange={this.onSelectionChange}/>
+              <TemplateLoaderComponent {...this.props} zone='movie-list' search={searchTerm} onSelectionChange={this.onSelectionChange}/>
             </div>
 
           </div>

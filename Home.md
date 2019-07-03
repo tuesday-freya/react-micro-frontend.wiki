@@ -50,10 +50,10 @@ These values are used to locate configurations based on route and the zones defi
 <b>Plugin Definitions</b><br/>
 These values define which component or micro app that will be rendered for the route and zone.
 
-* <i>Name</i> - The path to the component that will be rendered.
-* <i>Path</i> - The path to the component that will be rendered.
-* <i>IsMicroApp</i> - The path to the component that will be rendered.
-* <i>Props</i> - Props are additional settings that control features of a given component.
+* <i>Name</i> - The name of the micro-app that will be injected (not used for components).
+* <i>Path</i> - The path to the component or micro-app that will be rendered.
+* <i>IsMicroApp</i> - Flag used to identify if the plugin is a component or micro-app.
+* <i>Props</i> - Props are additional settings that control features of a given component / micro-app.
 
 ### What are templates
 

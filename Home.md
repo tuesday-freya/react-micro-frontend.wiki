@@ -101,7 +101,7 @@ return (
 
 In this POC, all routes are managed by a single dynamic route. The route provides values for site, productline and page which are all used by the templating system to identify which components will be rendered.
 
-```
+```jsx
 <Switch>
     <Route exact path="/:site/:productLine/:page/" component={SuspendedComponent()} />
     <Redirect from="*" to="/redbox/movies/search/" />

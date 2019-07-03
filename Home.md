@@ -1,5 +1,5 @@
 ### How it works
-The templating system manages loading all pages and components based on template configurations defined at the site level. The site configuration contains information on how and where all plug-in components will be rendered based on route taken by the user.
+The templating system manages loading all components / micro-apps based on template configurations defined at the site level. The site configuration contains information on how and where all plug-in components will be rendered based on route taken by the user.
 
 <i>example: configurations/site/redbox.js</i>
 ```js
@@ -61,6 +61,44 @@ Templates are nothing more than components that have predefined zones (placehold
 
 ![alt text](https://github.com/eschall/react-micro-frontend/blob/master/documentation/images/template-example.png) 
 
+The snippet below is an example of the render method for the layout template used by the POC. The template contains two zones that can accept injected content that are identified by the <TemplateLoaderComponent />. This component expects to have the name of the zone passed in as a prop, which allows it to reference the correct template configuration while injecting the content.
+
+```jsx
+return (
+
+      <div>
+        <div class='layout-one'>
+
+          <div class='layout-one-header'>
+            
+            <div class='layout-one-header-body' style={{backgroundImage: `url(${'/images/redbox.jpeg'}`}}>
+
+            <div class='movie-search-container'>
+              <input class='movie-search-field' value={searchTerm} placeholder='Search movie title...' 
+                     onChange={this.onSearchTermChange}/>  
+            </div>
+
+            </div>
+
+          </div>
+
+          <div class='movie-container'>
+
+            <div class='movie-details-zone'>              
+              <TemplateLoaderComponent {...this.props} zone='movie-details' selectedVideo={selectedVideo}/>
+            </div>
+
+            <div class='movie-list-zone'>              
+              <TemplateLoaderComponent {...this.props} zone='movie-list' search={searchTerm} 
+                                       onSelectionChange={this.onSelectionChange}/>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    );
+  }
+```
 ### Routes
 
 In this POC, all routes are managed by a single dynamic route. The route provides values for site, productline and page which are all used by the templating system to identify which components will be rendered.

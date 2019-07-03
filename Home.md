@@ -119,7 +119,7 @@ function SuspendedComponent() {
 ```
 
 ### Breaking it down
-There are three main components that pull everything together. The diagram below illustrates the flow starting with loading the requested route and dynamically injecting the configured components at runtime.
+There are four main components that pull everything together. The diagram below illustrates the flow starting with loading the requested route and dynamically injecting the configured components at runtime.
 
 ![alt text](https://raw.githubusercontent.com/eschall/react-plugin-templates/master/documentation/images/template-loader-flow.png)
 
@@ -127,7 +127,7 @@ There are three main components that pull everything together. The diagram below
 
 The site container component is used in the POC to simulate an async request that retrieves the site configuration. Its sole responsibility is to load the site configuration from a file based on the route and store it in redux. This would potentially be replaced with an API call in the future to retrieve the configuration from the backend.
 
-```
+```jsx
 class SiteContainer extends Component{
 
     render() {
@@ -171,7 +171,7 @@ class SiteContainer extends Component{
 
 The template loader handles retrieveing the template configuration from redux based on the specified route and optionally zone. Once the template has been identified, the loader passes the configuration into a zone component and returns it.
 
-```
+```jsx
 class TemplateLoaderComponent extends Component{
 
     render() {
@@ -213,12 +213,101 @@ class TemplateLoaderComponent extends Component{
  }
 
 ```
+#### Micro-App Loader
+The micro-app-loader is responsible for mounting and unmounting micro-apps within the host. It also ensures that a bundle is only loaded one time if the same micro-app is mounted into the host multiple times.
+
+```jsx
+class MicroAppLoader extends PureComponent {
+
+    // Create a placeholder to mount and unmount the micro app.
+    placeholder = React.createRef();
+
+    componentDidMount() {
+        
+        // Check to see if bundle for this micro-app has already been injected.
+        if(window.loadedScripts !== undefined) {
+
+            if(window[this.props.config.plugin.name] !== undefined && window.loadedScripts.indexOf(this.props.config.plugin.path) > -1) {
+
+                // Render the micro app with props.
+                window[this.props.config.plugin.name].mount(this.props, this.placeholder.current);
+            }
+        }
+    }
+
+    componentDidUpdate(prevProps) {
+
+        if(prevProps !== this.props){
+
+            // Update the micro app with new props.
+            window[this.props.config.plugin.name].mount(this.props, this.placeholder.current);
+        }
+    }
+
+    componentWillUnmount(){
+
+        // Destroy the micro app.
+        window[this.props.config.plugin.name].unmount(this.placeholder.current);
+    }
+
+    handleScriptCreate() {
+        console.log(`script ${this.props.config.plugin.path} created`)
+      }
+
+      handleScriptError() {
+        console.log(`script ${this.props.config.plugin.path} failed to load`)
+      }
+       
+      handleScriptLoad() {
+
+        // Verify script collection has been instantiated.
+        if (window.loadedScripts === undefined) {
+            window.loadedScripts = [];
+        }
+
+        // Add the new script to the collection.
+        window.loadedScripts.push(this.props.config.plugin);
+
+        console.log(`script ${this.props.config.plugin.path} loaded`)
+
+        if (window[this.props.config.plugin.name] !== undefined) {
+
+            // Render the micro app with props.
+            window[this.props.config.plugin.name].mount(this.props, this.placeholder.current);
+        } else {
+
+            throw Error(`Unable to mount micro-app ${this.props.config.plugin.name}, window.${this.props.config.plugin.name} is not defined`)
+        }
+      }
+
+    render() {
+
+        let script;
+
+        // Inject the bundle with a script tag.
+        if(window.loadedScripts === undefined || window.loadedScripts.indexOf(this.props.config.plugin.path) === -1) {
+            script = <Script url={this.props.config.plugin.path}
+                             onCreate={this.handleScriptCreate.bind(this)}
+                             onError={this.handleScriptError.bind(this)}
+                             onLoad={this.handleScriptLoad.bind(this)} />
+        } else{
+
+            script = null;
+        }
+
+        return <div style={{width: '100%'}}>
+                    {script}
+                    <div style={{height: '100%'}} ref={this.placeholder}></div>
+                </div>
+    }
+}
+```
 
 #### Zone
 
 The zone component dynamically imports a component via the supplied plugin path and passes optional props into it. 
 
-```
+```jsx
 import universal from 'react-universal-component'
 
 class ZoneComponent extends Component{

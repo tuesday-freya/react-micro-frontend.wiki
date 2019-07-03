@@ -58,6 +58,7 @@ These values define which component or micro app that will be rendered for the r
 ### What are templates
 
 Templates are nothing more than components that have predefined zones (placeholders) for dynamically injecting content. The example below represents a template with two zones whose content is managed by the site configuration. Each zone is identified with a name (movie-details, movie-list) which is referenced by the configuration to specify the plug-in that will be rendered.
+
 ![alt text](https://github.com/eschall/react-micro-frontend/blob/master/documentation/images/template-example.png) 
 
 ### Routes

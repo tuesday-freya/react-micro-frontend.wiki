@@ -61,7 +61,7 @@ Templates are nothing more than components that have predefined zones (placehold
 
 ![alt text](https://github.com/eschall/react-micro-frontend/blob/master/documentation/images/template-example.png) 
 
-The snippet below is an example of the render method for the layout template used by the POC. The template contains two zones that can accept injected content that are identified by the <TemplateLoaderComponent />. This component expects to have the name of the zone passed in as a prop, which allows it to reference the correct template configuration while injecting the content.
+The snippet below is an example of the render method for the layout template used by the POC. The template contains two zones that can accept injected content that are identified by the `<TemplateLoaderComponent />`. This component expects to have the name of the zone passed in as a prop, which allows it to reference the correct template configuration while injecting the content.
 
 ```jsx
 return (
